@@ -41,7 +41,6 @@ function RecipeCard({ id, title, author, hasImage, rating = 0, ratingCount, like
             {ratingCount > 0 ? `${rating.toFixed(1)} (${ratingCount})` : 'No ratings'}
           </span>
         )}
-        <span className="recipe-card-likes">👍 {formatCount(likes)}</span>
       </div>
 
       {isOwner &&
