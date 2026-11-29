@@ -1,21 +1,15 @@
 const express = require('express');
 const Post = require('../models/Post');
-const multer = require('multer');
 const router = express.Router();
 const User = require('../models/User');
 const summarizeRatings = require('../utils/RatingSummary');
-
-// store uploaded file in memory
-const upload = multer({
-  storage: multer.memoryStorage(),
-  limits: { fileSize: 5 * 1024 * 1024 } // 5MB limit
-});
+const uploadImage = require('../middleware/uploadImage');
 
 // when user searches special characters, treats as plain text
 const escapeRegex = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 // create a new post
-router.post('/', upload.single('image'), async (req, res) => {
+router.post('/', uploadImage('image'), async (req, res) => {
   try {
     // block unauthenticated users
     if (!req.session.userId) {
@@ -82,6 +76,10 @@ router.post('/', upload.single('image'), async (req, res) => {
 // save/unsave a post for the logged-in user
 router.post('/:id/save', async (req, res) => {
   try {
+    if (!req.session.userId) {
+      return res.status(401).json({ error: 'You must be logged in to save recipes.' });
+    }
+
     const user = await User.findById(req.session.userId);
     if (!user) {
       return res.status(404).json({ error: 'User not found' });
