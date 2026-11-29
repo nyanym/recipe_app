@@ -52,7 +52,7 @@ export default function DashboardPage({
         <SearchBar onSearch={onIngredientSearch} placeholder="Ingredients (flour, eggs)..." />
       </header>
 
-      <h2>Card Title</h2>
+      <h2>Recipes</h2>
       <div className="feed-card">{renderFeed()}</div>
     </>
   );

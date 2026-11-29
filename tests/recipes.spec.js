@@ -15,8 +15,8 @@ test('User can create, view, and delete recipes', async ({ page }) => {
     await expect(page.getByRole('button', { name: 'Log Out' })).toBeVisible();
 
     await page.getByRole('button', { name: 'Create Post' }).click();
-    await page.getByRole('textbox', { name: 'Tittttllleeee' }).click();
-    await page.getByRole('textbox', { name: 'Tittttllleeee' }).fill('Test Recipe');
+    await page.getByRole('textbox', { name: 'Recipe title' }).click();
+    await page.getByRole('textbox', { name: 'Recipe title' }).fill('Test Recipe');
     await page.getByRole('textbox', { name: 'What is this recipe about?' }).click();
     await page.getByRole('textbox', { name: 'What is this recipe about?' }).fill('Part of testing procedure');
     await page.getByRole('spinbutton').first().click();

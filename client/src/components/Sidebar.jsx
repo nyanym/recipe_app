@@ -16,8 +16,8 @@ export default function Sidebar({ user, onLogout, onCreatePost }) {
       <div className="sidebar-content">
         <div className="sidebar-header">
           <div className="website">
-            <span className="website-icon">🫨</span>
-            {isOpen && <span className="website-name">Website Name</span>}
+            <span className="website-icon">🍳</span>
+            {isOpen && <span className="website-name">RecipeBox</span>}
           </div>
           <button
             onClick={() => setIsOpen((prev) => !prev)}

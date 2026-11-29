@@ -218,7 +218,7 @@ function CreatePostPage({ onPostCreated }) {
             type="text"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            placeholder="Tittttllleeee"
+            placeholder="Recipe title"
             required
             className="form-input"
           />
