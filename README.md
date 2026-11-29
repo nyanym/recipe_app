@@ -55,12 +55,6 @@ Then open `server/.env` and update values if needed:
 npm run dev
 ```
 
-**Production-preview mode (build once and run without file watchers):**
-```bash
-npm run build
-npm start
-```
-
 Both modes launch:
 - **Backend API:** `http://localhost:5000` (health check at `http://localhost:5000/api/health`)
 - **Frontend UI:** `http://localhost:5173`
