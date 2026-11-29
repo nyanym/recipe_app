@@ -38,15 +38,15 @@ npm run install:all
 ```
 
 ### 3. Configure environment variables
-Create a `.env` file inside the `server/` directory (`server/.env`):
-```env
-PORT=5000
-MONGODB_URI=mongodb://127.0.0.1:27017/recipe_app
-SESSION_SECRET=replace-with-a-random-local-secret
+Copy the example environment file into `server/.env`:
+```bash
+cp server/.env.example server/.env
 ```
+
+Then open `server/.env` and update values if needed:
 - `PORT`: Port for the Express server (defaults to `5000`; the React client expects `http://localhost:5000`).
-- `MONGODB_URI`: Connection string for your local MongoDB database (or MongoDB Atlas cluster).
-- `SESSION_SECRET`: Secret key used by `express-session` to sign session cookies.
+- `MONGODB_URI`: Defaults to a local MongoDB instance (`mongodb://127.0.0.1:27017/recipe_app`), or replace with a MongoDB Atlas connection string.
+- `SESSION_SECRET`: Replace with any random secret string for signing session cookies.
 
 ### 4. Start the app (Backend + Frontend in one command)
 
