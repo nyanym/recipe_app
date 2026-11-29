@@ -4,7 +4,6 @@ import PostButton from './Post-btn';
 
 const NAV_ITEMS = [
   { label: 'Dashboard', icon: '📊', path: '/' },
-  { label: 'Settings', icon: '⚙️', path: '/settings' },
   { label: 'Profile', icon: '👤', path: '/profile' },
 ];
 
