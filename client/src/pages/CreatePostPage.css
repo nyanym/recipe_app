@@ -1,30 +1,60 @@
 .create-post-wrapper {
-  max-width: 650px;
+  max-width: 700px;
   width: 100%;
+  margin: 0 auto;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 2rem 2.25rem;
+  box-shadow: var(--shadow-sm);
 }
 
 .create-post-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  padding-bottom: 1rem;
   margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.create-post-header h2 {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  margin: 0;
 }
 
 .cancel-btn {
-  background: transparent;
-  border: 1px solid #cbd5e1;
-  padding: 6px 12px;
-  border-radius: 6px;
+  background: var(--bg-page);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-strong);
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  font-weight: 600;
   cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.cancel-btn:hover {
-  background-color: #f1f5f9;
+.cancel-btn:hover:not(:disabled) {
+  background-color: var(--danger-soft);
+  border-color: #fecaca;
+  color: var(--danger);
+}
+
+.cancel-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
 .error-message {
-  color: #ef4444;
-  margin-bottom: 1rem;
+  color: var(--danger);
+  background: var(--danger-soft);
+  border: 1px solid #fecaca;
+  padding: 0.7rem 0.95rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  margin-bottom: 1.25rem;
 }
 
 .create-post-form {
@@ -39,32 +69,58 @@
 }
 
 .form-label {
-  font-weight: bold;
-  margin-bottom: 0.5rem;
-  color: #334155;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 0.45rem;
+  color: var(--text-primary);
 }
 
 .form-input,
 .form-textarea {
   width: 100%;
-  padding: 0.75rem;
-  border-radius: 8px;
-  border: 1px solid #cbd5e1;
-  font-size: 1rem;
-  box-sizing: border-box;
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  background-color: var(--bg-surface);
   font-family: inherit;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .form-input:focus,
 .form-textarea:focus {
   outline: none;
-  border-color: #0070f3;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.15);
+}
+
+.form-group > .profile-btn {
+  align-self: flex-start;
+  margin-top: 0.25rem;
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+}
+
+.form-group > .profile-btn:hover {
+  background: var(--accent-soft);
+  border-color: #fdba74;
+  color: var(--accent-hover);
+  box-shadow: none;
 }
 
 .form-actions {
   display: flex;
   gap: 1rem;
   margin-top: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.form-actions .profile-btn {
+  padding: 0.75rem 1.5rem;
+  font-size: 0.98rem;
 }
 
 .ingredient-row {
@@ -77,4 +133,10 @@
 .ingredient-row .form-input {
   flex: 1;
   min-width: 0;
+}
+
+@media (max-width: 640px) {
+  .create-post-wrapper {
+    padding: 1.35rem 1.15rem;
+  }
 }

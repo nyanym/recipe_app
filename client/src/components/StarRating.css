@@ -6,15 +6,20 @@
 .star-btn {
   background: none;
   border: none;
-  padding: 0 0.1rem;
-  font-size: 1.6rem;
+  padding: 0 0.12rem;
+  font-size: 1.55rem;
   line-height: 1;
-  color: #cbd5e1;
+  color: #d6cbbd;
   cursor: pointer;
+  transition: transform 0.12s ease, color 0.12s ease;
+}
+
+.star-btn:not(:disabled):hover {
+  transform: scale(1.15);
 }
 
 .star-btn.filled {
-  color: #f5b301;
+  color: var(--star);
 }
 
 .star-btn:disabled {
@@ -27,36 +32,66 @@
 }
 
 .star-btn:focus-visible {
-  outline: 2px solid #1e293b;
+  outline: 2px solid var(--accent);
   border-radius: 4px;
 }
 
 .recipe-rating {
-  margin: 0.75rem 0;
+  margin: 0.85rem 0 1.25rem;
+  padding: 0.9rem 1.1rem;
+  background: var(--bg-page);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
 }
 
 .recipe-rating-average {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.6rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
 }
 
 .recipe-rating-average .star {
-  color: #cbd5e1;
+  color: #d6cbbd;
+  font-size: 1.15rem;
 }
 
 .recipe-rating-average .star.filled {
-  color: #f5b301;
+  color: var(--star);
 }
 
 .recipe-rating-mine {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  margin-top: 0.35rem;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.recipe-rating-mine button[type="button"]:not(.star-btn) {
+  padding: 0.3rem 0.7rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.recipe-rating-mine button[type="button"]:not(.star-btn):hover:not(:disabled) {
+  background: var(--danger-soft);
+  border-color: #fecaca;
+  color: var(--danger);
 }
 
 .recipe-rating-error {
-  color: #b91c1c;
-  font-size: 0.9rem;
+  color: var(--danger);
+  font-size: 0.88rem;
+  margin: 0.45rem 0 0;
 }
