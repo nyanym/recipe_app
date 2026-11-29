@@ -1,13 +1,8 @@
 const express = require('express');
 const User = require("../models/User");
 const bcrypt = require("bcryptjs");
-const multer = require('multer');
+const uploadImage = require('../middleware/uploadImage');
 const router = express.Router();
-
-const upload = multer({
-  storage: multer.memoryStorage(),
-  limits: { fileSize: 5 * 1024 * 1024 }, // 5MB limit
-});
 
 const formatUser = (user) => ({
   id: user._id,
@@ -48,9 +43,7 @@ router.post("/signup", async (req, res) => {
 
         res.status(201).json({
             message: "User created successfully",
-            user: {
-                username: newUser.username
-            }
+            user: formatUser(newUser),
         });
 
     } catch (error) {
@@ -139,7 +132,7 @@ router.post('/logout', (req, res) => {
 });
 
 // When you update profile info
-router.put("/me", upload.single('profilePic'), async (req, res) => {
+router.put("/me", uploadImage('profilePic'), async (req, res) => {
     try {
         if (!req.session.userId) {
             return res.status(401).json({
