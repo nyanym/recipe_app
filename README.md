@@ -93,3 +93,56 @@ End-to-end tests are written with **Playwright** in `tests/`:
 - **User** stores bookmarks (`savedPosts` referencing `Post._id`) and ratings (`ratedPosts` entries `{ post, value }`), avoiding duplicate ratings per user/post.
 - **Checklist** enforces a unique compound index on `{ user, post }` so each user maintains independent ingredient checkmarks per recipe.
 - **Comment** references both `post` and `author` and caches `username` for fast comment rendering.
+
+## Large AI Prompts
+
+Prompt: ok can you make the entire website look a lot better by ONLY editing the CSS files
+Response:
+   Ran list all CSS files in client/src
+   Analyzed index.css:L1-111
+   Analyzed App.css:L1-199
+   Analyzed Dashboard.css:L1-7
+   Analyzed RecipeCard.css:L1-61
+   Analyzed Comments.css:L1-36
+   Analyzed SearchBar.css:L1-91
+   Analyzed StarRating.css:L1-62
+   Analyzed CreatePostPage.css:L1-80
+   Analyzed Login.css:L1-29
+   Analyzed ProfilePage.css:L1-51
+   Analyzed Signup.css:L1-29
+   Analyzed main.jsx:L1-17
+   Analyzed SearchBar.jsx:L1-59
+   Analyzed StarRating.jsx:L1-43
+   Edited index.css
+   Edited App.css
+   Edited Dashboard.css
+   Edited SearchBar.css
+   Edited RecipeCard.css
+   Edited Comments.css
+   Edited StarRating.css
+   Edited CreatePostPage.css
+   Edited ProfilePage.css
+   Edited Login.css
+   Edited Signup.css
+   Ran verify git status, client build, and lint
+
+   I redesigned the entire app by editing **only CSS files** (`11` stylesheets, zero changes to `.jsx`, `.js`, or config files) using a cohesive warm culinary palette (cream canvas `#faf7f2`, espresso sidebar `#1c1917`, terracotta accent `#c2410c`, sage green `#15803d` for checked ingredients, and warm serif headings).
+
+   ### CSS Files Updated
+   - **[index.css](file:///home/NyaNym/code/cs35l/recipe_app/client/src/index.css)**: Defined shared `:root` design tokens (colors, shadows, radii, font stacks), base typography, link styling, and accessible `:focus-visible` outlines.
+   - **[App.css](file:///home/NyaNym/code/cs35l/recipe_app/client/src/App.css)**:
+   - Fixed horizontal overflow (`width: 100%`), made `.sidebar` sticky full-height, reset unstyled `.nav-item` `<button>` backgrounds/borders, pinned `.sidebar-footer` to the bottom, and styled the Log Out button.
+   - Replaced the rigid 3-column `.feed-card` with a responsive `repeat(auto-fill, minmax(275px, 1fr))` grid and styled empty-state messages.
+   - Added full styling for previously unstyled views: **Recipe Detail** (`.recipe-page`, back pill button, `.recipe-meta` badge, rounded cover image, interactive `.checklist-toggle` rows with sage `.is-checked` state, and instruction step cards) and **Edit Profile** (`.main-content > div:not([class])`).
+   - **[Dashboard.css](file:///home/NyaNym/code/cs35l/recipe_app/client/src/pages/Dashboard.css)** & **[SearchBar.css](file:///home/NyaNym/code/cs35l/recipe_app/client/src/components/SearchBar.css)**: Styled the search bar header into an elevated card with responsive wrapping and matching terracotta focus rings/buttons.
+   - **[RecipeCard.css](file:///home/NyaNym/code/cs35l/recipe_app/client/src/components/RecipeCard.css)**: Removed the harsh black image border, added hover card lift & subtle image zoom, added an empty-cover fallback (`🍽️`), and styled the previously unstyled `.save-btn` and `.delete-btn` buttons.
+   - **[StarRating.css](file:///home/NyaNym/code/cs35l/recipe_app/client/src/components/StarRating.css)** & **[Comments.css](file:///home/NyaNym/code/cs35l/recipe_app/client/src/components/Comments.css)**: Boxed the rating summary with hover star scaling and a styled "Remove rating" pill; converted comments into warm cards with styled delete buttons, input focus rings, and alert-style `.error` banners.
+   - **[CreatePostPage.css](file:///home/NyaNym/code/cs35l/recipe_app/client/src/pages/CreatePostPage.css)**: Centered the recipe creation form in an elevated card with styled secondary `+ Add ingredient` / `+ Add step` buttons, soft red `.error-message` banners, and cleaner spacing.
+   - **[ProfilePage.css](file:///home/NyaNym/code/cs35l/recipe_app/client/src/pages/ProfilePage.css)**: Fixed the cramped nested grids (`repeat(auto-fill, minmax(210px, 1fr))`), stacked columns cleanly on narrower viewports (`< 980px`), styled the "Edit Profile" button, and softened the avatar frame with a `👨‍🍳` fallback when empty.
+   - **[Login.css](file:///home/NyaNym/code/cs35l/recipe_app/client/src/pages/Login.css)** & **[Signup.css](file:///home/NyaNym/code/cs35l/recipe_app/client/src/pages/Signup.css)**: Added subtle warm radial-gradient backdrops, centered elevated white form cards, styled error boxes, and matched primary CTA buttons.
+
+   ### Verification
+   - `git status --short`: Confirmed only the 11 `.css` files in `client/src/` were modified.
+   - `npm run build --prefix client`: Succeeded (`vite build` in `344ms`, `dist/assets/index-CNdcjzee.css 23.71 kB`).
+   - `npm run lint --prefix client`: Exited `0` (`0 errors`, 7 pre-existing JS warnings).
+Reflection: was told by prof he doesn't care if AI generate all of the CSS files so this should be fine
