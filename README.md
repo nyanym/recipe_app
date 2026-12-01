@@ -3,7 +3,21 @@
 A full-stack recipe-sharing web application built with **React + Vite** on the frontend, **Express + Node.js** on the backend, and **MongoDB (Mongoose)** for persistence. Users can create accounts, publish recipes with structured ingredients, instructions, and cover images, search recipes by title and ingredients, track ingredients with persistent checklists, rate and bookmark recipes, comment, and customize their profiles.
 
 ---
+## UML Diagrams
 
+**Entity-Relationship Diagram**
+
+<img width="1672" height="941" alt="ER Diagram" src="https://github.com/user-attachments/assets/5f5f40ea-fbcd-4d82-9856-69b96623793c" />
+
+This Entity Relationship Diagram of our recipe app focuses on the relationship between the three core data objects of the user's profile, recipe posts, and recipe comments. You can see in this diagram that each of these objects have their own specific elements attributed to them, as well as a specific connection with each of the other objects. The profile object stores information about the user and has a 1-N cardinality with the recipe posts object, indicating one user can create multiple posts. It also has a 1-N cardinality with the comments object, indicating that one user can make multiple comments. The posts object contains information regarding a certain recipe a user has created, and the comments object just contains information about the user that typed it and the textual content. The posts object has a 1-N cardinality with the comments object because one post can have multiple comments.
+
+**Sequence Diagram**
+
+<img width="1303" height="1207" alt="Sequence Diagram" src="https://github.com/user-attachments/assets/b9cbf859-d147-431b-97e8-3eaecc700eb4" />
+
+The Sequence Diagram of our recipe app highlights 2 main logical flows in our app, which include user registration, and recipe posting. The 4 objects that are interacting in this diagram are the user themselves, the client object, the server object, and the database object. In the user registration logic flow, the diagram highlights the various responses sent by the database and server if the user inputted either a valid or invalid username/password. Ultimately, if a valid set of information was inputted during signup, the user is redirected to the homepage, but during invalid input, an error message is shown. For the posting recipes flow, it also shows a very similar sequence of events. The completeness of all the fields in the recipe post page is checked, and the database and server respond accordingly. At the final outcome, if the recipe post succeeds, the user is redirected to the recipe feed, otherwise the respective error message is shown.
+
+---
 ## Features
 
 - **Session-Based Authentication:** Sign up, log in, log out, and persistent sessions backed by `bcryptjs`, `express-session`, and `connect-mongo` with `httpOnly` cookies and protected client routes (`ProtectedRoute`).
