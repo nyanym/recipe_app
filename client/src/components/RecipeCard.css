@@ -135,3 +135,10 @@
   border-color: var(--danger);
   color: #ffffff;
 }
+
+.recipe-author {
+  color: #5223df;
+}
+.recipe-author:hover {
+  text-decoration: underline;
+}
