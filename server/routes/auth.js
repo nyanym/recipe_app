@@ -191,4 +191,19 @@ router.get('/:id/profile-pic', async (req, res) => {
   }
 });
 
+router.get('/users/:username', async (req, res) => {
+    try {
+        const user = await User.findOne({ username: req.params.username }).select('username displayName bio profilePic.contentType');
+
+        if (!user) {
+            return res.status(404).json({ error: 'User not found' });
+        }
+
+        res.json({ user: formatUser(user) });
+    } catch (err) {
+        console.error('Error fetching user:', err);
+        res.status(500).json({ error: 'Server error' });
+    }
+});
+
 module.exports = router;

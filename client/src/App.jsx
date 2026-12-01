@@ -228,6 +228,17 @@ function App() {
               onRatingChange={handleRatingChange}
             />}
           />
+          <Route
+            path="/profile/users/:username"
+            element={
+              <ProfilePage
+                posts={posts}
+                loading={loading}
+                onDeletePost={handleDeletePost}
+                onSavePost={handleSavePost}
+              />
+            }
+          />
         </Route>
       </Route>
     </Routes>

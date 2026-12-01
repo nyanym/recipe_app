@@ -2,12 +2,31 @@ import './ProfilePage.css';
 import RecipeCard from '../components/RecipeCard';
 import { useAuth } from '../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
+import { useState } from 'react';
+import { useEffect } from 'react';
 
 function ProfilePage({ posts = [], loading, onDeletePost, onSavePost }) {
   const { user } = useAuth();
   const navigate = useNavigate();
-  const recipes = posts.filter(post => post.isOwner);
+  const { username } = useParams();
+  const isMyProfile = !username
+  const [otherUser, setOtherUser] = useState(null);
 
+  useEffect(() => {
+    if (!isMyProfile) {
+      fetch(`http://localhost:5000/api/auth/users/${username}`)
+        .then((response) => response.json())
+        .then((data) => setOtherUser(data.user));
+      }
+    }, [username, isMyProfile]);
+  
+  const profileUser = isMyProfile ? user : otherUser;
+
+  if (!profileUser) {
+    return <p>Profile not found.</p>;
+  }
+  const recipes = posts.filter(post => post.author.username === profileUser.username);
   const savedPosts = posts.filter((post) => post.isSaved);
 
   return (
@@ -15,18 +34,20 @@ function ProfilePage({ posts = [], loading, onDeletePost, onSavePost }) {
 
       <div className="profile-main">
         <div className="profile-avatar">
-          {user?.profilePic?.contentType && (
+          {profileUser?.profilePic?.contentType && (
             <img
-              src={`http://localhost:5000/api/auth/${user._id || user.id}/profile-pic`}
-              alt={user.username}
+              src={`http://localhost:5000/api/auth/${profileUser._id || profileUser.id}/profile-pic`}
+              alt={profileUser.username}
             />
           )}
         </div>
 
-        <h2>{user.displayName || user.username}</h2>
-        <p className="profile-username">@{user.username}</p>
-        <p>{user.bio}</p>
-        <button onClick={() => navigate('/profile/edit')}>Edit Profile</button>
+        <h2>{profileUser.displayName || profileUser.username}</h2>
+        <p className="profile-username">@{profileUser.username}</p>
+        <p>{profileUser.bio}</p>
+        {isMyProfile && (
+          <button onClick={() => navigate('/profile/edit')}>Edit Profile</button>
+        )}
 
         <h3 className="profile-section-title">Recipes</h3>
         <div className="profile-recipes">
@@ -51,6 +72,7 @@ function ProfilePage({ posts = [], loading, onDeletePost, onSavePost }) {
       </div>
 
       {/* Saved Recipes */}
+      {isMyProfile && (
       <div className="profile-saved">
         <h2>Saved Recipes</h2>
         {loading ? (
@@ -79,6 +101,7 @@ function ProfilePage({ posts = [], loading, onDeletePost, onSavePost }) {
           </div>
         )}
       </div>
+      )}
     </div>
   );
 }

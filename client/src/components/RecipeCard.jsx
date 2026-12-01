@@ -27,7 +27,14 @@ function RecipeCard({ id, title, author, hasImage, rating = 0, ratingCount, like
 
       {/* Modifyed by Satvik */}
       <p className="recipe-card-title">
-        <strong>{title}</strong> by {author?.username || 'Unknown'}
+        <strong>{title}</strong> by {' '}
+        <span 
+          className="recipe-author" 
+          onClick={(e) => {e.stopPropagation();
+          navigate(`/profile/users/${author?.username}`);}}
+        >
+          {author?.username || 'Unknown'}
+        </span>
       </p>
 
       <div className="recipe-card-meta">
