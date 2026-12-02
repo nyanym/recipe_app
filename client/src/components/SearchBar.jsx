@@ -1,9 +1,8 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import './SearchBar.css';
 
 export default function SearchBar({ onSearch, placeholder = "Search..." }) {
   const [query, setQuery] = useState('');
-  const [isLoading, setIsLoading] = useState(false);
 
   const handleInputChange = (e) => {
     const value = e.target.value;
@@ -24,10 +23,8 @@ export default function SearchBar({ onSearch, placeholder = "Search..." }) {
   return (
     <form className="search-container" onSubmit={handleSubmit}>
       <div className="search-input-wrapper">
-        {/* Search Icon */}
         <span className="search-icon">🔍</span>
 
-        {/* Input Field */}
         <input
           type="text"
           className="search-input"
@@ -36,10 +33,7 @@ export default function SearchBar({ onSearch, placeholder = "Search..." }) {
           placeholder={placeholder}
         />
 
-        {/* Loading Spinner or Clear Button */}
-        {isLoading ? (
-          <span className="search-spinner" />
-        ) : query ? (
+        {query && (
           <button
             type="button"
             className="clear-btn"
@@ -48,7 +42,7 @@ export default function SearchBar({ onSearch, placeholder = "Search..." }) {
           >
             ✕
           </button>
-        ) : null}
+        )}
       </div>
 
       <button type="submit" className="search-submit-btn">
