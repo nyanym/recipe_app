@@ -1,0 +1,29 @@
+.post-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--accent, #c2410c);
+  color: #ffffff;
+  border: none;
+  border-radius: 50px; /* Pill shape when open, circle when collapsed */
+  padding: 0.5rem 1rem;
+  width: auto;
+  height: auto;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(194, 65, 12, 0.35);
+  transition: all 0.2s ease;
+}
+
+.post-btn:hover {
+  background-color: var(--accent-hover, #9a3412);
+  transform: translateY(-1px);
+}
+
+.post-btn.collapsed {
+  gap: 0;
+  padding: 0.75rem;
+  width: 44px;
+  height: 44px;
+}
