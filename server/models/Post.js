@@ -3,36 +3,34 @@ const mongoose = require('mongoose');
 const MAX_TITLE_WORDS = 21; // title must have fewer than this many words
 const MAX_CONTENT_CHARS = 300; //content must have fewer than this many characters
 
-//same as client-side
-const countWords = (text) => {
+
+const countWords = (text) => { 
   const trimmed = (text || '').trim();
   return trimmed === '' ? 0 : trimmed.split(/\s+/).length;
 };
 
 const ingredientSchema = new mongoose.Schema(
   {
-    //i.e: 2 cups
+    // can include measurement unit i.e 2 cups
     quantity: { 
       type: String,
-      required: [true, 'Ingredient quantity is required'],
+      required: true,
       trim: true,
     },
-    //i.e: flour
+
     name: { 
       type: String,
-      required: [true, 'Ingredient name is required'],
+      required: true,
       trim: true,
     },
-  },
-  { _id: false }
-);
+  },);
 
 
 const postSchema = new mongoose.Schema(
   {
     title: {
       type: String,
-      required: [true, 'Title is required'],
+      required: true,
       trim: true,
       validate: {
         validator: (value) => {
@@ -42,7 +40,6 @@ const postSchema = new mongoose.Schema(
         message: `Title must have at least 1 word and fewer than ${MAX_TITLE_WORDS} words`,
       },
     },
-
     // description of the recipe
     content: {
       type: String,
@@ -55,15 +52,14 @@ const postSchema = new mongoose.Schema(
     },
     servings: {
       type: Number,
-      default: 1,
+      min: [1, 'Servings must be at least 1'],
     },
     minutes: {
       type: Number,
-      default: 0,
+      min: [1, 'Minutes must be at least 1'],
     },
     ingredients: {
       type: [ingredientSchema],
-      default: [],
       validate: {
         validator: (value) => Array.isArray(value) && value.length > 0,
         message: 'At least one ingredient is required',
@@ -72,7 +68,6 @@ const postSchema = new mongoose.Schema(
     // one string per step
     instructions: {
       type: [String],
-      required: true,
       validate: {
         validator: (steps) =>
           Array.isArray(steps) &&
