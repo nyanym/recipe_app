@@ -20,6 +20,6 @@ const commentSchema = new mongoose.Schema({
         required: true,
         trim: true
     }
-}, {timestamp: true});
+}, {timestamps: true});
 
 module.exports = mongoose.model('Comment', commentSchema);
