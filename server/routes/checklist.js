@@ -36,8 +36,8 @@ router.put('/:postId', async (req, res) => {
     const updated = await Checklist.findOneAndUpdate(
       { user: req.session.userId, post: req.params.postId },
       { 
-        $set: { checkedIndices },
-        $setOnInsert: { user: req.session.userId, post: req.params.postId },
+        $set: { checkedIndices }, // updates if checklist already exists
+        $setOnInsert: { user: req.session.userId, post: req.params.postId },  // inserts new checklist
       },
       { upsert: true, new: true, runValidators: true }
     ).lean();
