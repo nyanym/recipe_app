@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import PostButton from './Post-btn';
+import { FaPlus } from 'react-icons/fa6';
+import './Sidebar.css';
 
 const NAV_ITEMS = [
   { label: 'Dashboard', icon: '📊', path: '/' },
@@ -42,7 +43,15 @@ export default function Sidebar({ user, onLogout, onCreatePost }) {
           ))}
 
           <div className="nav-item">
-            <PostButton onClick={onCreatePost} isCollapsed={!isOpen} />
+            <button
+              type="button"
+              onClick={onCreatePost}
+              title="Create Post"
+              className={`post-btn${!isOpen ? ' collapsed' : ''}`}
+            >
+              <FaPlus size={18} />
+              {isOpen && <span>Create Post</span>}
+            </button>
           </div>
         </nav>
 
