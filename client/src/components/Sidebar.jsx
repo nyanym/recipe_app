@@ -23,7 +23,6 @@ export default function Sidebar({ user, onLogout, onCreatePost }) {
           <button
             onClick={() => setIsOpen((prev) => !prev)}
             className="toggle-btn"
-            aria-label={isOpen ? 'Collapse sidebar' : 'Expand sidebar'}
           >
             {isOpen ? '✕' : '❯'}
           </button>

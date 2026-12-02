@@ -33,7 +33,7 @@ router.put('/:postId', async (req, res) => {
     const checkedIndices = Array.isArray(req.body.checkedIndices)
       ? req.body.checkedIndices.filter((n) => Number.isInteger(n) && n >= 0)
       : [];
-        const updated = await Checklist.findOneAndUpdate(
+    const updated = await Checklist.findOneAndUpdate(
       { user: req.session.userId, post: req.params.postId },
       { 
         $set: { checkedIndices },

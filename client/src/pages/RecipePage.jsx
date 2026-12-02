@@ -20,7 +20,7 @@ function getRecipeFields(post) {
 function RecipePage({ posts, loading, currentUser, onRatingChange }) {
   const { id } = useParams();
   const navigate = useNavigate();
-  const [checkedIndices, setCheckedIndices] = useState(() => new Set());
+  const [checkedIndices, setCheckedIndices] = useState(new Set());
   const { user } = useAuth();
   const [ratingSaving, setRatingSaving] = useState(false);
   const [ratingError, setRatingError] = useState('');
@@ -30,28 +30,30 @@ function RecipePage({ posts, loading, currentUser, onRatingChange }) {
   const userId = currentUser?.id || currentUser?._id;
 
   useEffect(() => {
-    let active = true;
-    setCheckedIndices(new Set());
-    if (!postId) return;
+    let cancelled = false;
+    const loadChecklist = async () => {
+      if (!postId) {
+        setCheckedIndices(new Set());
+        return;
+      }
 
-    (async () => {
       try {
         const res = await fetch(`http://localhost:5000/api/checklists/${postId}`, {
           credentials: 'include',
         });
         if (res.ok) {
           const data = await res.json();
-          if (active && Array.isArray(data.checkedIndices)) {
+          if (!cancelled && Array.isArray(data.checkedIndices)) {
             setCheckedIndices(new Set(data.checkedIndices));
           }
         }
       } catch (err) {
         console.error('Failed to load checklist:', err);
       }
-    })();
-
+    };
+    loadChecklist();
     return () => {
-      active = false;
+      cancelled = true;
     };
   }, [postId, userId]);
 
@@ -198,7 +200,6 @@ function RecipePage({ posts, loading, currentUser, onRatingChange }) {
                   <button
                     type="button"
                     onClick={() => toggleIngredient(idx)}
-                    aria-pressed={isChecked}
                     className={`checklist-toggle ${isChecked ? 'is-checked' : ''}`}
                   >
                     <span>

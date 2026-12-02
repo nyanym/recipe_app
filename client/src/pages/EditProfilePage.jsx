@@ -27,17 +27,16 @@ function EditProfilePage() {
                 body: formData,
             });
 
-            const data = await response.json().catch(() => ({}));
+            const data = await response.json()
 
             if (!response.ok) {
-            throw new Error(data.error || `Server responded with ${response.status}`);
+                throw new Error(data.error || `Server responded with ${response.status}`);
             }
 
-            setUser(data.user || data);
+            setUser(data.user);
             navigate('/profile');
         } catch (err) {
             console.error('Failed to update profile:', err);
-            // setError(err.message);
         }
     };
 

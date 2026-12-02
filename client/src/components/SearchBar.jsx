@@ -38,7 +38,6 @@ export default function SearchBar({ onSearch, placeholder = "Search..." }) {
             type="button"
             className="clear-btn"
             onClick={handleClear}
-            aria-label="Clear search input"
           >
             ✕
           </button>
