@@ -137,7 +137,6 @@ function App() {
         return;
       }
 
-      // flip isSaved in state immediately so the button updates without a reload
       setPosts((prevPosts) =>
         prevPosts.map((post) =>
           post._id === id ? { ...post, isSaved: data.saved } : post
@@ -161,7 +160,6 @@ function App() {
   // Create post
   const handleCreatePost = () => {
     navigate('/create-post');
-    console.log('Post button clicked! Open modal or redirect to post creation page.');
   };
 
   const filtersActive = titleQuery.trim() !== '' || ingredientQuery.trim() !== '';
