@@ -38,7 +38,9 @@ function CreatePostPage({ onPostCreated }) {
 
   const titleWordCount = countWords(title);
 
-  // after a new row is added, move the cursor into it
+  // AI Use (Claude): asked how to automatically move cursor
+  // onto next line after dynamically adding an ingredient or step.
+  // Provided the following code: 
   useEffect(() => {
     if (pendingFocus.current) {
       const el = document.getElementById(pendingFocus.current);
@@ -47,7 +49,7 @@ function CreatePostPage({ onPostCreated }) {
     }
   }, [ingredients, steps]);
 
-  // ---------- ingredients ----------
+  // ingredients:
   const addIngredient = () => {
     const id = nextId.current++;
     setIngredients((prev) => [...prev, { id, quantity: '', name: '' }]);
@@ -74,7 +76,7 @@ function CreatePostPage({ onPostCreated }) {
     }
   };
 
-  // ---------- instructions ----------
+  // instructions:
   const addStep = () => {
     const id = nextId.current++;
     setSteps((prev) => [...prev, { id, text: '' }]);
@@ -91,7 +93,8 @@ function CreatePostPage({ onPostCreated }) {
     setSteps((prev) => prev.filter((row) => row.id !== id));
   };
 
-  // Enter in the last step adds a new step (instead of submitting)
+  // AI Use (Claude): asked how to prevent form from submitting
+  // automatically when enter is pressed
   const handleStepKeyDown = (e, index) => {
     if (e.key === 'Enter') {
       e.preventDefault();
@@ -101,7 +104,7 @@ function CreatePostPage({ onPostCreated }) {
     }
   };
 
-  // ---------- submit ----------
+  // submit:
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
