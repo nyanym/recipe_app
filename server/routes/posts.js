@@ -142,6 +142,88 @@ router.get('/:id/rating', async (req, res) => {
   }
 });
 
+/*
+// [Gen AI Use] Prompt:
+
+I have an Express app with Mongoose. The logged-in user's id is in
+req.session.userId. Each Post has an author (a User's ObjectId). Each user
+has a ratedPosts array of { post, value }, where value is 1 to 5.
+
+Write a route POST /:id/rating that lets the user rate a post. The body is { value }.
+Report errors for the following scenarios: 
+- value isn't a whole number from 1 to 5
+- user not logged in
+- the user is the post's author (authors can't rate their own posts)
+- the user already rated it
+
+If successful, return buildRatingSummary(postId, userId).
+Return errors as { error: message }.
+
+// [Gen AI Use] LLM Response Start
+
+router.post('/:id/rating', async (req, res) => {
+  try {
+    // block unauthenticated users
+    if (!req.session.userId) {
+      return res.status(401).json({ error: 'You must be logged in to rate posts.' });
+    }
+
+    const value = req.body.value;
+    if (!Number.isInteger(value) || value < 1 || value > 5) {
+      return res.status(400).json({ error: 'Rating must be a whole number from 1 to 5' });
+    }
+
+    // find the post
+    const post = await Post.findById(req.params.id).select('author');
+    if (!post) {
+      return res.status(404).json({ error: 'Post not found' });
+    }
+
+    // authors can't rate their own posts
+    if (String(post.author) === String(req.session.userId)) {
+      return res.status(403).json({ error: "You can't rate your own post." });
+    }
+
+    // only add the rating if the user hasn't rated the post yet
+    const result = await User.updateOne(
+      { _id: req.session.userId, 'ratedPosts.post': { $ne: post._id } },
+      { $push: { ratedPosts: { post: post._id, value } } },
+      { runValidators: true }
+    );
+
+    if (result.modifiedCount === 0) {
+      return res.status(409).json({
+        error: 'You have already rated this post.'
+      });
+    }
+
+    // return the updated rating summary
+    res.json(await buildRatingSummary(post._id, req.session.userId));
+
+  } catch (err) {
+    console.error('Error rating post:', err);
+
+    if (err.name === 'CastError') {
+      return res.status(400).json({ error: 'Invalid post ID' });
+    }
+
+    if (err.name === 'ValidationError') {
+      return res.status(400).json({ error: err.message });
+    }
+
+    res.status(500).json({ error: 'Server error' });
+  }
+});
+
+// [Gen AI Use] LLM Response End
+
+// [Gen AI Use] Reflection: I used most of it, but I made some small changes.
+One thing is that I wanted to distinguish between two error situations:
+- The user no longer exists.
+- The user has already rated the post.
+Now, I feel more comfortable with writing more complex routing code. 
+*/
+
 // rate a post for the logged-in user.
 router.post('/:id/rating', async (req, res) => {
   try {
