@@ -104,6 +104,34 @@ function CreatePostPage({ onPostCreated }) {
     }
   };
 
+  const findFirstError = (cleanIngredients, cleanSteps) => {
+    if (titleWordCount === 0) {
+      return 'Title must have at least 1 word.';
+    }
+    if (titleWordCount >= MAX_TITLE_WORDS) {
+      return `Title must be fewer than ${MAX_TITLE_WORDS} words.`;
+    }
+    if (content.trim().length > MAX_CONTENT_CHARS) {
+      return `Description must be ${MAX_CONTENT_CHARS} characters or fewer.`;
+    }
+    if (!isPosInt(servings)) {
+      return 'Servings must be a whole number of at least one.';
+    }
+    if (!isPosInt(minutes)) {
+      return 'Minutes must be a whole number of at least one.';
+    }
+    if (cleanIngredients.length === 0) {
+      return 'Add at least one ingredient.';
+    }
+    if (cleanIngredients.some((row) => row.quantity === '' || row.name === '')) {
+      return 'Each ingredient needs both a quantity and a name.';
+    }
+    if (cleanSteps.length === 0) {
+      return 'Add at least one instruction step.';
+    }
+    return null;
+  };
+
   // submit:
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -117,36 +145,9 @@ function CreatePostPage({ onPostCreated }) {
       .map((row) => row.text.trim())
       .filter((text) => text !== '');
 
-    if (titleWordCount === 0) {
-      setError('Title must have at least 1 word.');
-      return;
-    }
-    if (titleWordCount >= MAX_TITLE_WORDS) {
-      setError(`Title must be fewer than ${MAX_TITLE_WORDS} words.`);
-      return;
-    }
-    if (content.trim().length > MAX_CONTENT_CHARS) {
-      setError(`Description must be ${MAX_CONTENT_CHARS} characters or fewer.`);
-      return;
-    }
-    if (!isPosInt(servings)) {
-      setError('Servings must be a whole number of at least one.');
-      return;
-    }
-    if (!isPosInt(minutes)) {
-      setError('Minutes must be a whole number of at least one.');
-      return;
-    }
-    if (cleanIngredients.length === 0) {
-      setError('Add at least one ingredient.');
-      return;
-    }
-    if (cleanIngredients.some((row) => row.quantity === '' || row.name === '')) {
-      setError('Each ingredient needs both a quantity and a name.');
-      return;
-    }
-    if (cleanSteps.length === 0) {
-      setError('Add at least one instruction step.');
+    const errorMessage = findFirstError(cleanIngredients, cleanSteps);
+    if( errorMessage !== null ){
+      setError(errorMessage);
       return;
     }
 
