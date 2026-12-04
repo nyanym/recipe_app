@@ -104,7 +104,7 @@ function CreatePostPage({ onPostCreated }) {
     }
   };
 
-  const findFirstError = (cleanIngredients, cleanSteps) => {
+  const findFirstError = (titleWordCount, content, servings, minutes, cleanIngredients, cleanSteps) => {
     if (titleWordCount === 0) {
       return 'Title must have at least 1 word.';
     }
@@ -132,6 +132,20 @@ function CreatePostPage({ onPostCreated }) {
     return null;
   };
 
+  const createFormData = (ingredients, cleanSteps) => {
+    const formData = new FormData();
+    formData.append('title', title.trim());
+    formData.append('content', content.trim());
+    formData.append('servings', String(servings));
+    formData.append('minutes', String(minutes));
+    formData.append('ingredients', JSON.stringify(ingredients));
+    formData.append('instructions', JSON.stringify(cleanSteps));
+
+    if (image) formData.append('image', image);
+
+    return formData;
+};
+
   // submit:
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -145,7 +159,7 @@ function CreatePostPage({ onPostCreated }) {
       .map((row) => row.text.trim())
       .filter((text) => text !== '');
 
-    const errorMessage = findFirstError(cleanIngredients, cleanSteps);
+    const errorMessage = findFirstError(titleWordCount, content, servings, minutes, cleanIngredients, cleanSteps);
     if( errorMessage !== null ){
       setError(errorMessage);
       return;
@@ -154,16 +168,7 @@ function CreatePostPage({ onPostCreated }) {
     setIsSubmitting(true);
 
     try {
-      const formData = new FormData();
-      formData.append('title', title.trim());
-      formData.append('content', content.trim());
-      formData.append('servings', String(servings));
-      formData.append('minutes', String(minutes));
-      formData.append('ingredients', JSON.stringify(cleanIngredients));
-      formData.append('instructions', JSON.stringify(cleanSteps));
-      if (image) {
-        formData.append('image', image);
-      }
+      const formData = createFormData(cleanIngredients, cleanSteps);
 
       // no Content-Type header here: the browser sets it (with the boundary) for FormData
       const response = await fetch('http://localhost:5000/api/posts', {
