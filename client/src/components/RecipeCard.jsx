@@ -4,6 +4,50 @@ import './RecipeCard.css';
 // import { Link } from 'react-router-dom';
 import { useNavigate } from 'react-router-dom';
 
+/*
+// [GenAI Use] Prompt: make the cards match this design with a cover image, recipe name, author, and a rating
+// [GenAI Use] LLM Response Start
+
+import './RecipeCard.css';
+
+const MAX_STARS = 5;
+const formatCount = new Intl.NumberFormat('en', { notation: 'compact' }).format;
+
+function RecipeCard({ title, author, imageUrl, rating, likes }) {
+  const filledStars = Math.round(rating);
+
+  return (
+    <div className="recipe-card">
+      <div className="recipe-card-cover">
+        {imageUrl
+          ? <img src={imageUrl} alt={title} />
+          : <span className="recipe-card-placeholder">🍳</span>}
+      </div>
+
+      <p className="recipe-card-title">
+        <strong>{title}</strong> by {author}
+      </p>
+
+      <div className="recipe-card-meta">
+        <span className="recipe-card-stars" aria-label={`${rating} out of ${MAX_STARS} stars`}>
+          {Array.from({ length: MAX_STARS }, (_, i) => (
+            <span key={i} className={i < filledStars ? 'star filled' : 'star'}>★</span>
+          ))}
+        </span>
+        <span className="recipe-card-likes">👍 {formatCount(likes)}</span>
+      </div>
+    </div>
+  );
+}
+
+export default RecipeCard;
+
+// [GenAI Use] LLM Response End
+// [GenAI Use] Reflection: I honestly didnt know how to start the project and just wanted to see how something was built
+// which was why I ran this prompt. After looking over the code I really tried to break down how each code translate
+// to how the card looked visually. Using my knowledge learned in class, I realized that I know a lot of the features used 
+// and will try to build upon this knowledge.
+*/
 const MAX_STARS = 5;
 const formatCount = new Intl.NumberFormat('en', { notation: 'compact' }).format;
 
@@ -26,6 +70,8 @@ function RecipeCard({ id, title, author, hasImage, rating = 0, ratingCount, like
       </div>
 
       {/* Modifyed by Satvik */}
+      {/*[GenAI Use] Prompt: Make it so the author button stops leading to the recipe when i try to open the profile
+      [GenAI Use] LLM Response Start*/}
       <p className="recipe-card-title">
         <strong>{title}</strong> by {' '}
         <span 
@@ -36,6 +82,10 @@ function RecipeCard({ id, title, author, hasImage, rating = 0, ratingCount, like
           {author?.username || 'Unknown'}
         </span>
       </p>
+      {/* [GenAI Use] LLM Response End
+      [GenAI Use] Reflection: After looking at the AI's fix I realized that the problem was that the recipe card
+      was also a button leading somewhere. I now know that stopPropagation makes it so only this button is clicked 
+      and not the parent */}
 
       <div className="recipe-card-meta">
         <span className="recipe-card-stars" aria-label={`${rating} out of ${MAX_STARS} stars`}>
