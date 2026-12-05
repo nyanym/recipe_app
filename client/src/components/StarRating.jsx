@@ -2,7 +2,7 @@ import { useState } from 'react';
 import './StarRating.css';
 
 /*
-// [Gen AI Use] Prompt:
+// [Gen AI Use] ChatGPT Prompt:
 Write a React component StarRating that shows 5 clickable stars for rating a post.
 It should have these properties:
 - value: the current rating (1 to 5, or null if not rated)

@@ -2,7 +2,7 @@ const mongoose = require('mongoose');
 const User = require('../models/User');
 
 /*
-// [Gen AI Use] Prompt:
+// [Gen AI Use] ChatGPT Prompt:
 I have an app that uses MongoDB with Mongoose. Each user has a ratedPosts
 array of { post, value }, where post is a Post's ObjectId and value is a
 rating from 1 to 5.

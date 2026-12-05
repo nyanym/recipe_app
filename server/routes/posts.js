@@ -143,7 +143,7 @@ router.get('/:id/rating', async (req, res) => {
 });
 
 /*
-// [Gen AI Use] Prompt:
+// [Gen AI Use] ChatGPT Prompt:
 
 I have an Express app with Mongoose. The logged-in user's id is in
 req.session.userId. Each Post has an author (a User's ObjectId). Each user
