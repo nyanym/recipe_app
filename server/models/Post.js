@@ -3,7 +3,8 @@ const mongoose = require('mongoose');
 const MAX_TITLE_WORDS = 21; // title must have fewer than this many words
 const MAX_CONTENT_CHARS = 300; //content must have fewer than this many characters
 
-
+// AI Use (Claude): Asked for a list of JavaScript methods useful
+// for parsing user input and an explanation of how they work.
 const countWords = (text) => { 
   const trimmed = (text || '').trim();
   return trimmed === '' ? 0 : trimmed.split(/\s+/).length;

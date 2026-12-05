@@ -170,10 +170,9 @@ function CreatePostPage({ onPostCreated }) {
     try {
       const formData = createFormData(cleanIngredients, cleanSteps);
 
-      // no Content-Type header here: the browser sets it (with the boundary) for FormData
       const response = await fetch('http://localhost:5000/api/posts', {
         method: 'POST',
-        credentials: 'include', // send the login cookie
+        credentials: 'include', 
         body: formData,
       });
 
@@ -200,6 +199,8 @@ function CreatePostPage({ onPostCreated }) {
     }
   };
 
+  // AI Use (Claude): Asked to generate inline styles for
+  //  quantity and name boxes side by side
   const rowStyle = {
     display: 'flex',
     gap: '0.5rem',
